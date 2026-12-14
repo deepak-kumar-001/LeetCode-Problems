@@ -1,10 +1,18 @@
 class Solution:
     def compress(self, chars: list[str]) -> int:
-        l=[]
-        for char,group in groupby(chars):
-            l.append(char)
-            count=len(list(group))
+        i=0
+        w=0
+        while i< len(chars):
+            char= chars[i]
+            count=0
+
+            while i<len(chars) and chars[i]==char:
+                count+=1
+                i+=1
+            chars[w]=char
+            w+=1
             if count>1:
-                l.extend(str(count))
-        chars[:]=l
-        return len(chars)
+                for j in str(count):
+                    chars[w]=j
+                    w+=1
+        return w      
